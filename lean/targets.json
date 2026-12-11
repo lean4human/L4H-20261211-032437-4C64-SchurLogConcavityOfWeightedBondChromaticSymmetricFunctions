@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-032437-4C64-SchurLogConcavityOfWeightedBondChromaticSymmetricFunctions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be any finite graph. For every integer $d\\ge 1$, write $\\Psi_{G,d}(x)$ for the degree-$d$ homogeneous component of the weighted bond chromatic symmetric function $\\Psi_G(x)$. Then\n$$\\Psi_{G,d}(x)^2-\\Psi_{G,d-1}(x)\\,\\Psi_{G,d+1}(x)$$\nis Schur-positive. That is, in its expansion in the Schur basis $\\{s_\\lambda(x):\\lambda\\vdash 2d\\}$, every coefficient is nonnegative.",
+          "title": "Schur log-concavity of the weighted bond chromatic symmetric function",
+          "value": "The conjecture extends chromatic polynomial log-concavity to Schur coefficients of products of homogeneous components of a graph symmetric function."
+        },
+        "zh": {
+          "statement": "设 $G$ 为任意有限图。对每个整数 $d\\ge 1$，记 $\\Psi_{G,d}(x)$ 为加权键染色对称函数 $\\Psi_G(x)$ 的 $d$ 次齐次分量。则\n$$\\Psi_{G,d}(x)^2-\\Psi_{G,d-1}(x)\\,\\Psi_{G,d+1}(x)$$\n是 Schur 正的，即它在 Schur 基 $\\{s_\\lambda(x):\\lambda\\vdash 2d\\}$ 下展开的每个系数都非负。",
+          "title": "加权键染色对称函数的 Schur 对数凹性",
+          "value": "该猜想把染色多项式的对数凹性推广为对图对称函数齐次分量乘积的 Schur 系数非负性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rafael S. González D’León",
+          "Michelle L. Wachs"
+        ],
+        "locator": "Conjecture 7.3 on page 55 of arXiv version 1. Equation (7.1) on page 54 and Section 5.1 on pages 28–31 give the definitions.",
+        "path": "README.md",
+        "prior_credit": "González D’León and Wachs proposed the conjecture. As described on pages 55–56, June Huh proved the chromatic polynomial specialization in 2012.",
+        "revision": "17a2dc1004471dbc0963ff66f0d1644b730f2bd0",
+        "sha256": "0b4e4d64a0e23b3c35695138feafd326742555cb00d4fc81532bfe015681a3f9"
+      },
+      "state": "preparing",
+      "target_digest": "44f030b743835c16f8f1cda881168b60f0309beff8c2c322a68e08f1e415147c"
+    }
+  }
 }
