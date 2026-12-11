@@ -24,6 +24,30 @@
           "value": "该猜想把染色多项式的对数凹性推广到对称函数，询问每个正次数齐次分量的平方减去相邻两个分量的乘积后，Schur 展开的系数是否均为非负。"
         }
       },
+      "review": {
+        "boundary_cases": "The target allows an empty or disconnected graph. The empty partition is valid on the empty graph. At degree one the predecessor is the degree zero component. For degrees outside the support, the component sum is empty and equals zero.",
+        "correspondence": {
+          "conclusion": "Every Schur coefficient of the middle degree component squared minus the product of its adjacent degree components is nonnegative. The target demands an expansion with natural coefficients and places the adjacent degrees in the stated order.",
+          "correspondence": "For an upper partition with zero weight outside the first twice-the-degree coordinates, every lower partition also has zero weight there. Truncating therefore preserves the lower-interval Möbius numbers. At the output degree all Schur shapes fit in this many variables, and specialization preserves their coordinates.",
+          "definitions": "Section 2 and Section 5.1 define connected bond blocks, nonnegative block weights, refinement and the minimum. Section 5.2 gives the weight monomial convention, and Equation (7.1) sums bottom Möbius values over all weighted bond partitions.",
+          "hypotheses": "The only restrictions are that the graph is finite and that the component degree is a positive integer. The target represents all such degrees in the natural numbers and labels the graph by a finite set of its vertex count.",
+          "reviewer": "site-review-MQ4c89jHZqqE6ySFrlb07hprzbmofT5uM65VPrIvBuc",
+          "scope": "This is the independent original Conjecture 7.3. Question 7.1 asks for a complete graph equal-variable formula. Theorem 7.2 gives alternating elementary positivity for chordal graphs, and its unrestricted extension is identified with Conjecture 6.21, part one.",
+          "source_statement": "González D’León and Wachs, arXiv version 1, page 55, first define Schur log-concavity and then assert it for the weighted bond chromatic symmetric function of every graph in Conjecture 7.3."
+        },
+        "dependencies": "The frozen file imports Mathlib and defines the finite weighted partition enumeration, integer Möbius recurrence, polynomial components and Jacobi–Trudi determinants inside the target. The specialization and integral Schur basis arguments concern correspondence and do not assume the conjecture. Lean elaboration remains for the service.",
+        "domains": "The graph is an arbitrary simple graph on a finite label set. Each block weight is nonnegative and bounded by its total, so the finite weight type contains every surviving weight. Symmetric polynomials have integer coefficients and each relevant Schur shape is represented by a weakly decreasing list padded by zeros.",
+        "evidence": {
+          "audit_sha256": "6bc5db803cd19faa319ff8dfecd208d3d5c081f0783a93db8ceb20835f85a7a5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "139420070c98948b06f5a58e341bc1cd72d917f8de5686a179084e73379cb560"
+        },
+        "nonvacuity": "The single-edge graph and degree one meet the hypotheses. Its partition into two singletons contributes the constant term, and its one-block partitions contribute a nonzero degree one component. This gives a nonzero Schur difference.",
+        "preparer": "site-publication-f76da107f12c0c6fd254e892790f5523cafe3b41",
+        "reviewer": "site-review-MQ4c89jHZqqE6ySFrlb07hprzbmofT5uM65VPrIvBuc",
+        "source_sha256": "ad23c58496578295fc2aea098ecb6c2abb659efdd7b25d5a415812fb93bf02e9",
+        "target_digest": "44f030b743835c16f8f1cda881168b60f0309beff8c2c322a68e08f1e415147c"
+      },
       "source": {
         "authors": [
           "Rafael S. González D’León",
@@ -35,7 +59,7 @@
         "revision": "f76da107f12c0c6fd254e892790f5523cafe3b41",
         "sha256": "ad23c58496578295fc2aea098ecb6c2abb659efdd7b25d5a415812fb93bf02e9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "44f030b743835c16f8f1cda881168b60f0309beff8c2c322a68e08f1e415147c"
     }
   }

@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be any finite graph. For every integer $d\\ge 1$, write $\\Psi_{G,d}(x)$ for the degree-$d$ homogeneous component of the weighted bond chromatic symmetric function $\\Psi_G(x)$.",
+      "id": "finite-graph-and-degree",
+      "lean_fragment": "def wishpool_target_prop : Prop := by\n  classical\n  exact ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (d : ℕ), 1 ≤ d →\n    let r := 2 * d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertices of $G$ form a finite set. Disconnected graphs are included. An element $\\pi$ of the countably weighted bond poset $\\Pi_G^\\infty$ is a partition of the vertex set into nonempty blocks $B$ such that each induced graph $G[B]$ is connected.",
+      "id": "connected-bond-blocks",
+      "lean_fragment": "    let WeightedBlock := Finset (Fin n) × (Fin r → Fin (n + 1))\n    let WeightedPartition := Finset WeightedBlock\n    let valid := fun (p : WeightedPartition) =>\n      (∀ a ∈ p, a.1.Nonempty ∧ (G.induce (↑(a.1) : Set (Fin n))).Connected ∧\n        (∑ i : Fin r, (a.2 i).val) = a.1.card - 1) ∧\n      (∀ v : Fin n, ∃! a : WeightedBlock, a ∈ p ∧ v ∈ a.1)\n    let partitions := (Finset.univ : Finset WeightedBlock).powerset.filter valid",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each block has a finitely supported weight $\\nu_B=(\\nu_B(i))_{i\\ge 1}$ of nonnegative integers with $\\sum_{i\\ge 1}\\nu_B(i)=|B|-1$.",
+      "id": "block-weights",
+      "lean_fragment": "    let r := 2 * d\n    let WeightedBlock := Finset (Fin n) × (Fin r → Fin (n + 1))\n    let WeightedPartition := Finset WeightedBlock\n    let valid := fun (p : WeightedPartition) =>\n      (∀ a ∈ p, a.1.Nonempty ∧ (G.induce (↑(a.1) : Set (Fin n))).Connected ∧\n        (∑ i : Fin r, (a.2 i).val) = a.1.card - 1) ∧\n      (∀ v : Fin n, ∃! a : WeightedBlock, a ∈ p ∧ v ∈ a.1)\n    let partitions := (Finset.univ : Finset WeightedBlock).powerset.filter valid",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A weighted partition $\\alpha$ is below a weighted partition $\\beta$ if the underlying partition of $\\alpha$ refines that of $\\beta$ and the weight of each block of $\\beta$ dominates coordinatewise the sum of the weights of the blocks of $\\alpha$ contained in it. The minimum $\\hat 0$ is the partition into singleton blocks of weight zero.",
+      "id": "order-and-bottom",
+      "lean_fragment": "    let bottom : WeightedPartition :=\n      (Finset.univ : Finset (Fin n)).image\n        (fun v => ({v}, fun _ : Fin r => (⟨0, Nat.zero_lt_succ n⟩ : Fin (n + 1))))\n    let refines := fun (p q : WeightedPartition) =>\n      (∀ a ∈ p, ∃ b ∈ q, a.1 ⊆ b.1) ∧\n      (∀ b ∈ q, ∀ i : Fin r,\n        (∑ a ∈ p.filter (fun a => a.1 ⊆ b.1), (a.2 i).val) ≤ (b.2 i).val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With $w(\\pi)=\\sum_{B\\in\\pi}\\nu_B$ and $x^{w(\\pi)}=\\prod_{i\\ge1}x_i^{w(\\pi)(i)}$, equation (7.1) defines",
+      "id": "weight-monomial",
+      "lean_fragment": "    let monomial := fun (exponent : Fin r → ℕ) =>\n      ∏ i : Fin r, (MvPolynomial.X i : MvPolynomial (Fin r) ℤ) ^ exponent i\n    let component := fun (k : ℕ) =>\n      ∑ p ∈ partitions.filter (fun p => n - p.card = k),\n        mu p • monomial (fun i => ∑ a ∈ p, (a.2 i).val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\Psi_G(x)=\\sum_{\\pi\\in\\Pi_G^\\infty}\\mu_{\\Pi_G^\\infty}(\\hat 0,\\pi)\\,x^{w(\\pi)},$$\nwhere $\\mu_{\\Pi_G^\\infty}$ is the poset Möbius function and $x=(x_1,x_2,\\ldots)$. The sum runs over all weighted bond partitions. Homogeneous components outside the degree range are zero.",
+      "id": "mobius-and-homogeneous-components",
+      "lean_fragment": "    let mu := Nat.rec (motive := fun _ => WeightedPartition → ℤ)\n      (fun _ => 0)\n      (fun _ previous p =>\n        if p = bottom then 1\n        else -(∑ q ∈ partitions.filter (fun q => q ≠ p ∧ refines q p), previous q))\n      (n + 1)\n    let monomial := fun (exponent : Fin r → ℕ) =>\n      ∏ i : Fin r, (MvPolynomial.X i : MvPolynomial (Fin r) ℤ) ^ exponent i\n    let component := fun (k : ℕ) =>\n      ∑ p ∈ partitions.filter (fun p => n - p.card = k),\n        mu p • monomial (fun i => ∑ a ∈ p, (a.2 i).val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\Psi_{G,d}(x)^2-\\Psi_{G,d-1}(x)\\,\\Psi_{G,d+1}(x)$$\nis Schur-positive. That is, in its expansion in the Schur basis $\\{s_\\lambda(x):\\lambda\\vdash 2d\\}$, every coefficient is nonnegative.",
+      "id": "schur-difference",
+      "lean_fragment": "    let completeHomogeneous := fun (k : ℤ) =>\n      ∑ e ∈ (Finset.univ : Finset (Fin r → Fin (2 * r + 1))).filter\n          (fun e => (∑ i : Fin r, ((e i).val : ℤ)) = k),\n        monomial (fun i => (e i).val)\n    let Shape := Fin r → Fin (r + 1)\n    let shapes := (Finset.univ : Finset Shape).filter (fun lam =>\n      Antitone (fun i : Fin r => (lam i).val) ∧ (∑ i : Fin r, (lam i).val) = r)\n    let schur := fun (lam : Shape) =>\n      let matrix : Matrix (Fin r) (Fin r) (MvPolynomial (Fin r) ℤ) :=\n        fun i j => completeHomogeneous (((lam i).val : ℤ) - (i.val : ℤ) + (j.val : ℤ))\n      Matrix.det matrix\n    ∃ coefficients : Shape → ℕ,\n      component d ^ 2 - component (d - 1) * component (d + 1) =\n        ∑ lam ∈ shapes, coefficients lam • schur lam",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f76da107f12c0c6fd254e892790f5523cafe3b41",
+  "reading": {
+    "en": {
+      "contribution": "This entry formulates the original all-graph conjecture in Lean. It preserves the weighted bond poset definition and uses a finite variable specialization that retains every Schur coefficient at the relevant degree.",
+      "credit": "Rafael S. González D’León and Michelle L. Wachs proposed Conjecture 7.3 in Weighted bond posets and a new chromatic symmetric function. June Huh proved the chromatic polynomial specialization in 2012.",
+      "motivation": "The conjecture extends chromatic polynomial log-concavity by asking whether the square of each positive-degree homogeneous component minus the product of its two neighboring components has nonnegative Schur coefficients.",
+      "statement": "Let $G$ be any finite graph. For every integer $d\\ge 1$, write $\\Psi_{G,d}(x)$ for the degree-$d$ homogeneous component of the weighted bond chromatic symmetric function $\\Psi_G(x)$. Then\n$$\\Psi_{G,d}(x)^2-\\Psi_{G,d-1}(x)\\,\\Psi_{G,d+1}(x)$$\nis Schur-positive. That is, in its expansion in the Schur basis $\\{s_\\lambda(x):\\lambda\\vdash 2d\\}$, every coefficient is nonnegative.",
+      "title": "Schur log-concavity of the weighted bond chromatic symmetric function"
+    },
+    "zh": {
+      "contribution": "本站用 Lean 表述关于任意有限图的原猜想，保留加权键偏序集的定义，并通过有限变量特化保留相关次数的全部 Schur 系数。",
+      "credit": "原猜想由 Rafael S. González D’León 和 Michelle L. Wachs 在《Weighted bond posets and a new chromatic symmetric function》的猜想 7.3 提出。June Huh 于 2012 年证明了染色多项式特化。",
+      "motivation": "该猜想把染色多项式的对数凹性推广到对称函数，询问每个正次数齐次分量的平方减去相邻两个分量的乘积后，Schur 展开的系数是否均为非负。",
+      "statement": "设 $G$ 为任意有限图。对每个整数 $d\\ge 1$，记 $\\Psi_{G,d}(x)$ 为加权键染色对称函数 $\\Psi_G(x)$ 的 $d$ 次齐次分量。则\n$$\\Psi_{G,d}(x)^2-\\Psi_{G,d-1}(x)\\,\\Psi_{G,d+1}(x)$$\n是 Schur 正的，即它在 Schur 基 $\\{s_\\lambda(x):\\lambda\\vdash 2d\\}$ 下展开的每个系数都非负。",
+      "title": "加权键染色对称函数的 Schur 对数凹性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-032437-4C64-SchurLogConcavityOfWeightedBondChromaticSymmetricFunctions",
+  "review_scope": {
+    "boundary_cases": "The target allows an empty or disconnected graph. The empty partition is valid on the empty graph. At degree one the predecessor is the degree zero component. For degrees outside the support, the component sum is empty and equals zero.",
+    "correspondence": {
+      "conclusion": "Every Schur coefficient of the middle degree component squared minus the product of its adjacent degree components is nonnegative. The target demands an expansion with natural coefficients and places the adjacent degrees in the stated order.",
+      "correspondence": "For an upper partition with zero weight outside the first twice-the-degree coordinates, every lower partition also has zero weight there. Truncating therefore preserves the lower-interval Möbius numbers. At the output degree all Schur shapes fit in this many variables, and specialization preserves their coordinates.",
+      "definitions": "Section 2 and Section 5.1 define connected bond blocks, nonnegative block weights, refinement and the minimum. Section 5.2 gives the weight monomial convention, and Equation (7.1) sums bottom Möbius values over all weighted bond partitions.",
+      "hypotheses": "The only restrictions are that the graph is finite and that the component degree is a positive integer. The target represents all such degrees in the natural numbers and labels the graph by a finite set of its vertex count.",
+      "reviewer": "site-review-MQ4c89jHZqqE6ySFrlb07hprzbmofT5uM65VPrIvBuc",
+      "scope": "This is the independent original Conjecture 7.3. Question 7.1 asks for a complete graph equal-variable formula. Theorem 7.2 gives alternating elementary positivity for chordal graphs, and its unrestricted extension is identified with Conjecture 6.21, part one.",
+      "source_statement": "González D’León and Wachs, arXiv version 1, page 55, first define Schur log-concavity and then assert it for the weighted bond chromatic symmetric function of every graph in Conjecture 7.3."
+    },
+    "dependencies": "The frozen file imports Mathlib and defines the finite weighted partition enumeration, integer Möbius recurrence, polynomial components and Jacobi–Trudi determinants inside the target. The specialization and integral Schur basis arguments concern correspondence and do not assume the conjecture. Lean elaboration remains for the service.",
+    "domains": "The graph is an arbitrary simple graph on a finite label set. Each block weight is nonnegative and bounded by its total, so the finite weight type contains every surviving weight. Symmetric polynomials have integer coefficients and each relevant Schur shape is represented by a weakly decreasing list padded by zeros.",
+    "nonvacuity": "The single-edge graph and degree one meet the hypotheses. Its partition into two singletons contributes the constant term, and its one-block partitions contribute a nonzero degree one component. This gives a nonzero Schur difference.",
+    "preparer": "site-publication-f76da107f12c0c6fd254e892790f5523cafe3b41",
+    "reviewer": "site-review-MQ4c89jHZqqE6ySFrlb07hprzbmofT5uM65VPrIvBuc",
+    "source_sha256": "ad23c58496578295fc2aea098ecb6c2abb659efdd7b25d5a415812fb93bf02e9",
+    "target_digest": "44f030b743835c16f8f1cda881168b60f0309beff8c2c322a68e08f1e415147c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rafael S. González D’León",
+      "Michelle L. Wachs"
+    ],
+    "locator": "Conjecture 7.3 on page 55 of arXiv version 1. Equation (7.1) on page 54 and Section 5.1 on pages 28–31 give the definitions.",
+    "path": "README.md",
+    "prior_credit": "González D’León and Wachs proposed the conjecture. As described on pages 55–56, June Huh proved the chromatic polynomial specialization in 2012.",
+    "revision": "f76da107f12c0c6fd254e892790f5523cafe3b41",
+    "sha256": "ad23c58496578295fc2aea098ecb6c2abb659efdd7b25d5a415812fb93bf02e9"
+  },
+  "source_digest": "ad23c58496578295fc2aea098ecb6c2abb659efdd7b25d5a415812fb93bf02e9",
+  "sources": {
+    "README.md": {
+      "sha256": "ad23c58496578295fc2aea098ecb6c2abb659efdd7b25d5a415812fb93bf02e9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (d : ℕ), 1 ≤ d →\n    let r := 2 * d\n    let WeightedBlock := Finset (Fin n) × (Fin r → Fin (n + 1))\n    let WeightedPartition := Finset WeightedBlock\n    let valid := fun (p : WeightedPartition) =>\n      (∀ a ∈ p, a.1.Nonempty ∧ (G.induce (↑(a.1) : Set (Fin n))).Connected ∧\n        (∑ i : Fin r, (a.2 i).val) = a.1.card - 1) ∧\n      (∀ v : Fin n, ∃! a : WeightedBlock, a ∈ p ∧ v ∈ a.1)\n    let partitions := (Finset.univ : Finset WeightedBlock).powerset.filter valid\n    let bottom : WeightedPartition :=\n      (Finset.univ : Finset (Fin n)).image\n        (fun v => ({v}, fun _ : Fin r => (⟨0, Nat.zero_lt_succ n⟩ : Fin (n + 1))))\n    let refines := fun (p q : WeightedPartition) =>\n      (∀ a ∈ p, ∃ b ∈ q, a.1 ⊆ b.1) ∧\n      (∀ b ∈ q, ∀ i : Fin r,\n        (∑ a ∈ p.filter (fun a => a.1 ⊆ b.1), (a.2 i).val) ≤ (b.2 i).val)\n    let mu := Nat.rec (motive := fun _ => WeightedPartition → ℤ)\n      (fun _ => 0)\n      (fun _ previous p =>\n        if p = bottom then 1\n        else -(∑ q ∈ partitions.filter (fun q => q ≠ p ∧ refines q p), previous q))\n      (n + 1)\n    let monomial := fun (exponent : Fin r → ℕ) =>\n      ∏ i : Fin r, (MvPolynomial.X i : MvPolynomial (Fin r) ℤ) ^ exponent i\n    let component := fun (k : ℕ) =>\n      ∑ p ∈ partitions.filter (fun p => n - p.card = k),\n        mu p • monomial (fun i => ∑ a ∈ p, (a.2 i).val)\n    let completeHomogeneous := fun (k : ℤ) =>\n      ∑ e ∈ (Finset.univ : Finset (Fin r → Fin (2 * r + 1))).filter\n          (fun e => (∑ i : Fin r, ((e i).val : ℤ)) = k),\n        monomial (fun i => (e i).val)\n    let Shape := Fin r → Fin (r + 1)\n    let shapes := (Finset.univ : Finset Shape).filter (fun lam =>\n      Antitone (fun i : Fin r => (lam i).val) ∧ (∑ i : Fin r, (lam i).val) = r)\n    let schur := fun (lam : Shape) =>\n      let matrix : Matrix (Fin r) (Fin r) (MvPolynomial (Fin r) ℤ) :=\n        fun i j => completeHomogeneous (((lam i).val : ℤ) - (i.val : ℤ) + (j.val : ℤ))\n      Matrix.det matrix\n    ∃ coefficients : Shape → ℕ,\n      component d ^ 2 - component (d - 1) * component (d + 1) =\n        ∑ lam ∈ shapes, coefficients lam • schur lam\n",
+    "state": "preparing",
+    "target_digest": "44f030b743835c16f8f1cda881168b60f0309beff8c2c322a68e08f1e415147c"
+  },
+  "target_id": "proposition"
+}

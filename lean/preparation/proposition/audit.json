@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty label set is admitted, and the predecessor degree at degree one is zero, where the singleton partition contributes the constant term.",
+      "clause": "finite-graph-and-degree",
+      "conclusion": "The target requires the indicated Schur positivity at each degree under these same quantifiers, covering all finite graphs of the original conjecture.",
+      "definitions": "Relabeling an arbitrary finite vertex set preserves induced connectivity, weighted partitions, and their order, so finite labels represent the same graph invariant.",
+      "dependencies": "This comparison uses invariance under a bijection of vertex sets and the finite graph domain from Section 2 of the paper.",
+      "hypotheses": "The target places no connectivity or chordality hypothesis on the input graph. Its degree condition is exactly the positive integer condition in the statement.",
+      "nonvacuity": "For example the single-edge graph on two labels and degree one meet the stated hypotheses and have a nonzero degree one component.",
+      "quantifiers": "The target universally quantifies the vertex count, every simple graph on that many labels, and every natural degree subject to the lower bound of one.",
+      "scope_and_credit": "The unrestricted graph and degree quantifiers are those of González D’León and Wachs on page 55, lines 2589 to 2596 of the archived text.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty graph contributes the empty partition. In a graph with isolated vertices, each isolated vertex can occur in a valid partition only as a singleton.",
+      "clause": "connected-bond-blocks",
+      "conclusion": "Filtering the powerset by validity gives exactly the weighted partitions with a bond partition as their underlying partition, in the chosen finite coordinates.",
+      "definitions": "The finite set of weighted blocks stores each vertex subset with its weight. Induction of the simple graph on the subset supplies the induced graph in the source.",
+      "dependencies": "This directly follows Section 2 on pages 8 and 9 and Section 5.1 on page 30, in the notation used to define the weighted bond poset.",
+      "hypotheses": "Validity requires connectedness of each induced block individually. A graph with multiple connected components can have valid partitions entirely within its components.",
+      "nonvacuity": "The singleton partition is present for every graph, with singleton induced subgraphs connected and a unique block containing each vertex.",
+      "quantifiers": "Every vertex belongs to exactly one member of a valid partition, and every member is required to have a nonempty connected vertex set.",
+      "scope_and_credit": "Connected bond blocks are part of the original authors’ definition of the invariant and are not a new hypothesis on the full graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton has zero total weight and thus the unique zero weight. The empty graph has no blocks whose weight would need to be chosen.",
+      "clause": "block-weights",
+      "conclusion": "Padding with zeros bijects these weights with those original weights supported in the retained coordinates and preserves the required total.",
+      "definitions": "The finite weight function stores a tuple of nonnegative integers. Its entries sum to the block cardinality minus one, as in the weak composition of Section 5.1.",
+      "dependencies": "This is the finite-coordinate weak composition convention in Section 5.1, pages 28 and 29. The restriction to surviving coordinates is justified by the bottom interval in the Möbius clause.",
+      "hypotheses": "Every block is nonempty and has cardinality at most the vertex count. Each admissible entry is therefore smaller than the bound of the finite coordinate type.",
+      "nonvacuity": "Even when larger blocks exist, the zero-weight singleton partition supplies a valid element. A connected two-vertex block can place its unit weight in any retained coordinate.",
+      "quantifiers": "Each block is assigned one weight at each of the retained coordinates. The matching source condition ranges over all nonnegative integer weights of finite support.",
+      "scope_and_credit": "Finite coordinates implement the original authors’ countable weights under specialization. They impose no finite-support bound on the stated graph conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For equal underlying partitions the weight inequalities force equality because block sums agree. On an empty graph the empty partition is its own minimum.",
+      "clause": "order-and-bottom",
+      "conclusion": "The coarser weight dominates the summed finer weights coordinatewise, and the singleton partition of weight zero lies below every valid partition.",
+      "definitions": "The Lean relation checks inclusion of fine blocks, then compares the sum of contained fine block weights with the coarse block weight. The bottom enumerates all zero-weight singleton blocks.",
+      "dependencies": "The comparison uses the dominance rule and minimum from Section 5.1, with source text lines 1319 to 1326 and 1394 to 1396.",
+      "hypotheses": "The relation is used on valid partitions, so every coarse block is the union of the unique fine blocks that it contains.",
+      "nonvacuity": "For a graph with an edge, merging its two singleton blocks into an edge block of unit weight creates a strict upper element over the bottom.",
+      "quantifiers": "Each fine block must lie in a coarse one, and each coarse block and retained coordinate satisfies the weight inequality in the stated direction.",
+      "scope_and_credit": "The order and the minimum reproduce the authors’ weighted bond poset, and the target does not replace its order with ordinary unweighted refinement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bottom has zero total weight and yields the constant monomial. Zero entries contribute multiplicative units, including coordinates added by padding.",
+      "clause": "weight-monomial",
+      "conclusion": "The constructed polynomial monomial is exactly the specialization of the source monomial. Its degree is the sum of the block sizes minus the number of blocks.",
+      "definitions": "The Lean sum in the exponent gives the coordinate of the total block weight, and the product of variable powers gives the source weight monomial.",
+      "dependencies": "Section 5.2, page 31, defines the total weight and weight monomial used in Section 7.1. The degree calculation uses the exact cover of the vertices.",
+      "hypotheses": "Weights are nonnegative and finitely supported. A term surviving specialization has zero weight at each deleted coordinate in every block.",
+      "nonvacuity": "For a one-block partition of the single-edge graph, the unit weight yields a degree one variable monomial, exhibiting a surviving nonconstant term.",
+      "quantifiers": "For each partition and each retained variable, the exponent uses all blocks of that partition, and the monomial uses every retained variable.",
+      "scope_and_credit": "The weighted monomial agrees with the authors’ definition. Lean numbers retained variable indices from zero, while the paper numbers them from one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty graph and every edgeless graph have only the bottom and polynomial one. Beyond the largest possible rank a degree component is zero by the empty sum.",
+      "clause": "mobius-and-homogeneous-components",
+      "conclusion": "The recursion stabilizes by the vertex count plus one rounds since each strict step merges blocks. The zero-tail interval identification preserves each Möbius value and hence the specialized component sum of Equation (7.1).",
+      "definitions": "The integer Möbius value is one at bottom and minus the sum of strict lower values elsewhere. Selecting partitions of vertex count minus block count equal to the degree gives the homogeneous component.",
+      "dependencies": "Equation (7.1) sums over all elements. Proposition 5.3 and the grading calculation on page 55 support the zero-tail interval identification and homogeneous component formula.",
+      "hypotheses": "Nonnegative coordinate dominance forces the weights of every lower block to vanish outside the retained coordinates when the upper partition does. Equal underlying partitions cannot form a strict comparison.",
+      "nonvacuity": "Both recurrence branches occur for a graph with an edge. The minimum has value one while a merged edge block immediately above it has value minus one.",
+      "quantifiers": "Every valid weighted partition of the required degree contributes once, and the recursion below each nonbottom partition ranges over every strict lower element.",
+      "scope_and_credit": "Equation (7.1) uses the original authors’ bottom Möbius values with their signs and the homogeneous degrees given by vertex count minus block count across all weighted partitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The determinant uses zero for negative complete homogeneous indices and one for index zero. The largest matrix index is at most twice the variable count minus one, so the exponent bound includes every needed monomial.",
+      "clause": "schur-difference",
+      "conclusion": "The target squares the middle component and subtracts the product of the predecessor and successor. Natural expansion coefficients express nonnegative integral Schur coordinates and fix the conjecture in its stated direction.",
+      "definitions": "The complete homogeneous sum includes each monomial of the required total once. The signed difference of row and column indices in the Jacobi–Trudi determinant is computed in the integers. The weakly decreasing shape tuples encode all partitions of the output degree.",
+      "dependencies": "The comparison uses the integral Schur basis and the Jacobi–Trudi identity. Specialization commutes with multiplication and is injective on homogeneous symmetric functions in the output degree by the number of retained variables.",
+      "hypotheses": "The output degree is twice the chosen degree. Every partition of this degree has at most that many parts, so the specialization preserves the whole Schur basis and its coordinates.",
+      "nonvacuity": "At degree one the relevant shapes are the two partitions of two. For the single-edge graph the square of the degree one component is nonzero and both shapes are represented.",
+      "quantifiers": "For each admissible graph and degree the expansion is a single equality over all partitions of twice that degree. Natural coefficients are quantified for all shape tuples and only the valid shapes contribute.",
+      "scope_and_credit": "This is Conjecture 7.3 and its preceding Schur-log-concavity definition on page 55. Equal-variable formulas and the one-variable log-concavity result do not provide this coefficientwise conclusion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "139420070c98948b06f5a58e341bc1cd72d917f8de5686a179084e73379cb560",
+  "repository": "lean4human/L4H-20261211-032437-4C64-SchurLogConcavityOfWeightedBondChromaticSymmetricFunctions",
+  "reviewer_operation": "site-review-MQ4c89jHZqqE6ySFrlb07hprzbmofT5uM65VPrIvBuc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The independent comparison covers all graph and degree quantifiers, connected bond blocks, weak composition weights, the dominance order and bottom, the weight monomials, the bottom Möbius recurrence and the entire Schur difference. Nonnegative weights force all lower partitions of a surviving upper element to have zero tails, so the finite-coordinate bottom interval preserves its Möbius value. In degree twice the chosen degree the finite specialization preserves all Schur shapes and their integral coordinates. Conjecture 7.3 on page 55 gives this all-graph assertion. The adjacent original questions and proved specializations have their own mathematical scope.",
+  "source_digest": "ad23c58496578295fc2aea098ecb6c2abb659efdd7b25d5a415812fb93bf02e9",
+  "target_id": "proposition"
+}
